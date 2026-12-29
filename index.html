@@ -1,67 +1,33 @@
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title></title>
-
-<style>
-
-html, body {
-
-  margin: 0;
-
-  width: 100%;
-
-  height: 100%;
-
-  background: #000;
-
-  overflow: hidden;
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title></title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+  </style>
 </head>
-
 <body>
-
-<script>
-
-const placeId = "96342491571673";
-
-const jobId = "69de7a7a-f709-418f-8703-3235afee068c";
-
-const deepLink =
-
-  `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`;
-
-const isAndroid = /Android/i.test(navigator.userAgent);
-
-if (isAndroid) {
-
-  const intent =
-
-    `intent://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}` +
-
-    `#Intent;scheme=roblox;package=com.roblox.client;end`;
-
-  window.location.href = intent;
-
-} else {
-
-  window.location.href = deepLink;
-
-}
-
-</script>
-
+  <script>
+    (() => {
+      const placeId = "96342491571673";
+      const jobId = "69de7a7a-f709-418f-8703-3235afee068c";
+      const query = `placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
+      const deepLink = `roblox://experiences/start?${query}`;
+      const fallbackUrl = `https://www.roblox.com/games/${placeId}/?gameInstanceId=${encodeURIComponent(jobId)}`;
+      const intentUrl = `intent://experiences/start?${query}#Intent;scheme=roblox;package=com.roblox.client;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
+      const launchUrl = /Android/i.test(navigator.userAgent) ? intentUrl : deepLink;
+      window.location.replace(launchUrl);
+    })();
+  </script>
 </body>
-
 </html>
