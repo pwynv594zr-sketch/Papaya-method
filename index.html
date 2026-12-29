@@ -14,18 +14,31 @@
       background: #000;
       overflow: hidden;
     }
+    #launch {
+      position: fixed;
+      inset: 0;
+      display: block;
+      background: #000;
+      -webkit-tap-highlight-color: transparent;
+    }
   </style>
 </head>
 <body>
+  <a id="launch" href="#" aria-label="Abrir Roblox"></a>
   <script>
     (() => {
       const placeId = "96342491571673";
       const jobId = "69de7a7a-f709-418f-8703-3235afee068c";
       const query = `placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
       const deepLink = `roblox://experiences/start?${query}`;
-      const fallbackUrl = `https://www.roblox.com/games/${placeId}/?gameInstanceId=${encodeURIComponent(jobId)}`;
-      const intentUrl = `intent://experiences/start?${query}#Intent;scheme=roblox;package=com.roblox.client;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
+      const intentUrl = `intent://experiences/start?${query}#Intent;scheme=roblox;package=com.roblox.client;end`;
       const launchUrl = /Android/i.test(navigator.userAgent) ? intentUrl : deepLink;
+      const launchLink = document.getElementById("launch");
+
+      // Deja toda la pantalla negra como enlace: tocarla vuelve a intentar abrir Roblox.
+      launchLink.href = launchUrl;
+
+      // Primer intento automático al cargar. Si TikTok lo bloquea, se puede tocar la pantalla negra.
       window.location.replace(launchUrl);
     })();
   </script>
