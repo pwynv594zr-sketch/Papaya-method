@@ -3,43 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffffff">
   <title></title>
   <style>
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
-      width: 100%;
       min-height: 100%;
-      height: 100%;
-      background: #000;
-      overflow: hidden;
+      width: 100%;
+      background: #fff;
+      overflow-x: hidden;
     }
-    #launch {
-      position: fixed;
-      inset: 0;
+    .community-card {
+      position: relative;
+      width: 100%;
+      margin: 0;
+    }
+    .community-card img {
       display: block;
-      background: #000;
+      width: 100%;
+      height: auto;
+    }
+    /* Zona tocable colocada encima del botón azul de la captura. */
+    #join-server {
+      position: absolute;
+      left: 56.5%;
+      top: 17%;
+      width: 30%;
+      height: 17%;
+      display: block;
+      background: transparent;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
   </style>
 </head>
 <body>
-  <a id="launch" href="#" aria-label="Abrir Roblox"></a>
+  <figure class="community-card">
+    <!-- Sube comunidad.jpg al mismo nivel que index.html en GitHub. -->
+    <img src="comunidad.jpg" alt="Comunidad Ropa Belica">
+    <a id="join-server" href="#" aria-label="Unirse al servidor de Roblox"></a>
+  </figure>
+
   <script>
     (() => {
       const placeId = "96342491571673";
       const jobId = "69de7a7a-f709-418f-8703-3235afee068c";
       const query = `placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
-      const deepLink = `roblox://experiences/start?${query}`;
-      const intentUrl = `intent://experiences/start?${query}#Intent;scheme=roblox;package=com.roblox.client;end`;
-      const launchUrl = /Android/i.test(navigator.userAgent) ? intentUrl : deepLink;
-      const launchLink = document.getElementById("launch");
+      const isAndroid = /Android/i.test(navigator.userAgent);
 
-      // Deja toda la pantalla negra como enlace: tocarla vuelve a intentar abrir Roblox.
-      launchLink.href = launchUrl;
-
-      // Primer intento automático al cargar. Si TikTok lo bloquea, se puede tocar la pantalla negra.
-      window.location.replace(launchUrl);
+      // Al tocar el botón de la imagen, intentar abrir directamente esa instancia.
+      const androidLink = `intent://experiences/start?${query}#Intent;scheme=roblox;package=com.roblox.client;end`;
+      const robloxAppLink = `roblox://placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
+      document.getElementById("join-server").href = isAndroid ? androidLink : robloxAppLink;
     })();
   </script>
 </body>
