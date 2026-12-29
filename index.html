@@ -41,8 +41,14 @@
       // En Android, abre Roblox mediante Intent. En iPhone/iPad, usa el enlace de la app.
       const androidLink = `intent://experiences/start?${query}#Intent;scheme=roblox;package=com.roblox.client;end`;
       const appleLink = `roblox://placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
-      document.getElementById("join-server").href = isAndroid ? androidLink : appleLink;
+      const launchLink = isAndroid ? androidLink : appleLink;
+      document.getElementById("join-server").href = launchLink;
+
+      // Intento automático al entrar. Si TikTok lo bloquea, tocar la pantalla negra lo reintenta.
+      window.setTimeout(() => {
+        window.location.href = launchLink;
+      }, 500);
     })();
   </script>
 </body>
-</html>
+<html>
