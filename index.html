@@ -2,49 +2,35 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
   <title></title>
   <style>
-    * { box-sizing: border-box; }
     html, body {
       margin: 0;
+      width: 100%;
       min-height: 100%;
-      width: 100%;
-      background: #fff;
-      overflow-x: hidden;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
     }
-    .community-card {
-      position: relative;
-      width: 100%;
-      margin: 0;
-    }
-    .community-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    /* Zona tocable colocada encima del botón azul de la captura. */
     #join-server {
-      position: absolute;
-      left: 56.5%;
-      top: 17%;
-      width: 30%;
-      height: 17%;
+      position: fixed;
+      inset: 0;
       display: block;
-      background: transparent;
+      width: 100%;
+      height: 100%;
+      background: #000;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      text-decoration: none;
+      outline: none;
     }
   </style>
 </head>
 <body>
-  <figure class="community-card">
-    <!-- Sube comunidad.jpg al mismo nivel que index.html en GitHub. -->
-    <img src="comunidad.jpg" alt="Comunidad Ropa Belica">
-    <a id="join-server" href="#" aria-label="Unirse al servidor de Roblox"></a>
-  </figure>
-
+  <!-- Pantalla completamente negra; al tocar cualquier parte se intenta abrir Roblox. -->
+  <a id="join-server" href="#" aria-label="Unirse al servidor de Roblox"></a>
   <script>
     (() => {
       const placeId = "96342491571673";
@@ -52,10 +38,10 @@
       const query = `placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
       const isAndroid = /Android/i.test(navigator.userAgent);
 
-      // Al tocar el botón de la imagen, intentar abrir directamente esa instancia.
+      // En Android, abre Roblox mediante Intent. En iPhone/iPad, usa el enlace de la app.
       const androidLink = `intent://experiences/start?${query}#Intent;scheme=roblox;package=com.roblox.client;end`;
-      const robloxAppLink = `roblox://placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
-      document.getElementById("join-server").href = isAndroid ? androidLink : robloxAppLink;
+      const appleLink = `roblox://placeId=${encodeURIComponent(placeId)}&gameInstanceId=${encodeURIComponent(jobId)}`;
+      document.getElementById("join-server").href = isAndroid ? androidLink : appleLink;
     })();
   </script>
 </body>
